@@ -1,0 +1,97 @@
+===== 前55段全扫描 =====
+[3] (Normal) 字数=13 | 本科毕业设计（论文、创作）
+[7] (Normal) 字数=28 | 题  目：基于Java的志愿服务活动管理系统的设计与实现
+[8] (Normal) 字数=41 | 学生姓名：       陈雨婷       学号：      2201010553
+[9] (Normal) 字数=83 | 所在学院：       工学部       专业：      软件工程  
+入学时间：       2022        年           09      月
+[10] (Normal) 字数=120 | 导师姓名：      程业桉      职称/学位：助教/硕士  
+导师所在单位：           安徽三联学院               
+完成时间：          2026        年        03       月
+[15] (Normal) 字数=10 | 安徽三联学院教务处制
+[18] (正文_关键词) 字数=23 | 基于Java的志愿服务活动管理系统的设计与实现
+[19] (正文_关键词) 字数=213 | 摘要：近些年来，我国社会公益事业发展非常迅速，志愿服务在社区治理、环境保护以及教育帮扶等领域发挥着越来越突出的作用。但是在实际开展志愿服务活动的过程当中，很多组织和团体仍然采用传统的线下方式来管理活动信息、志愿者报名和服务时长记录等工作，存在信息传递不及时、数据统计不够准确、管理效率比较低下等诸多问
+[20] (正文_关键词) 字数=281 | 本系统采用前后端分离的B/S架构进行开发。后端选用Spring Boot作为基础开发框架，结合MyBatis-Plus实现数据持久化操作，使用Spring Security和JWT技术完成用户身份认证与权限管理，数据库使用MySQL来存储系统数据。前端部分采用React框架配合TypeScript语
+[21] (正文_关键词) 字数=137 | 经过系统性的功能测试和实际使用验证，本系统各项功能运行稳定，操作流畅，基本满足了志愿服务组织对于活动管理的实际需求。系统能够有效地提高志愿服务活动的组织管理效率，实现了志愿者信息和服务数据的在线化、规范化管理，对推动志愿服务事业的信息化建设具有一定的实际应用价值和参考意义。
+[22] (Normal) 字数=40 | 关键词：志愿服务；活动管理系统；Spring Boot；React；前后端分离；
+[24] (Normal) 字数=80 | Design and Implementation of Volunteer Service Activity Management Based on Java
+[25] (Normal) 字数=646 | Abstract:In recent years, volunteer service has been playing an increasingly prominent role in community governance, environmental protection, and edu
+[26] (Normal) 字数=740 | The system adopts a front-end and back-end separated B/S architecture. The back-end uses Spring Boot as the basic development framework, combined with
+[27] (Normal) 字数=419 | Through systematic functional testing and practical verification, the system operates stably with smooth user experience, basically meeting the practi
+[28] (Normal) 字数=112 | Key words: Volunteer Service; Activity Management System; Spring Boot; React; Front-end and Back-end Separation.
+[32] (Normal) 字数=4 | 目  录
+[39] (Normal) 字数=4 | 1 绪论
+[41] (Heading 2) 字数=11 | 1.1 研究背景与现状
+[42] (Normal) 字数=164 | 志愿服务作为一种自愿、无偿为社会和他人提供服务的行为，一直以来都是社会文明进步的重要标志之一。根据民政部发布的相关数据显示，截至2024年底，我国通过全国志愿服务信息系统注册的志愿者人数已经超过了2.3亿人，志愿服务团体数量也达到了135万个。由此可见，我国的志愿服务事业正处于一个蓬勃发展的阶段，参
+[43] (Normal) 字数=202 | 然而，在志愿服务快速发展的同时，管理方面也暴露出了不少问题。目前许多中小型志愿服务组织在开展活动的时候，往往还是依靠微信群通知、Excel表格登记、纸质签到单等比较原始的方式来进行管理。这样的管理方式虽然简单直接，但是存在着诸多不足之处，比如活动信息发布不够及时，志愿者报名流程繁琐，签到考勤记录容易
+[44] (Normal) 字数=201 | 随着互联网和信息技术的不断发展进步，越来越多的行业和领域开始采用信息化管理系统来提升工作效率。在志愿服务这个领域，虽然已经有一些大型的志愿服务平台（比如全国志愿服务信息系统“志愿中国”、“志愿汇”等），但是这些平台通常功能比较复杂，更适合全国性或省市级的大规模应用场景。对于一些高校、社区、小型公益组
+[45] (Normal) 字数=217 | 从技术发展的角度来看，当前主流的Web应用开发已经逐步走向了前后端分离的架构模式。后端以Java语言生态中的Spring Boot框架最为成熟和流行，它简化了Spring应用的搭建和配置过程，使得开发者可以更加专注于业务逻辑的实现。前端方面，React、Vue等现代化JavaScript框架能够构建
+[46] (Heading 2) 字数=11 | 1.2 研究目的及意义
+[47] (Normal) 字数=100 | 本课题研究的主要目的是设计并实现一套基于Java技术栈的志愿服务活动管理系统，通过该系统来解决传统志愿服务管理中存在的效率低下、信息不对称、数据不准确等痛点问题。具体来说，本系统希望达到以下几个目标：
+[48] (Normal) 字数=208 | 第一，搭建一个信息发布和共享的平台，使得管理员能够方便快捷地发布志愿活动信息和系统公告，志愿者能够随时随地通过浏览器查看活动详情并进行在线报名。第二，实现志愿活动全流程的线上管理，包括活动的创建发布、志愿者的在线报名、活动现场的签到考勤、服务时长的自动累计等环节，减少人工操作的工作量和出错概率。第三
+[49] (Normal) 字数=195 | 本课题的研究具有一定的实际应用价值和理论参考意义。从实际层面来讲，该系统的开发可以切实地帮助志愿服务组织解决管理上的困难，提高管理效率，推动志愿服务工作的信息化和规范化建设。从学术层面来讲，本系统的设计与实现过程涉及到系统需求分析、架构设计、数据库设计、接口设计以及前后端协同开发等多个方面的知识，对
+[50] (Heading 2) 字数=13 | 1.3 研究内容与组织结构
+[51] (Normal) 字数=58 | 本文围绕基于Java的志愿服务活动管理系统的设计与实现展开研究和论述，全文共分为七个章节，各章节的主要内容安排如下：
+[52] (Normal) 字数=341 | 第一章是绪论部分，主要介绍了本课题的研究背景、国内外发展现状、研究的目的和意义以及论文的组织结构。第二章是相关技术介绍，对系统开发过程中所使用到的Spring Boot、MyBatis-Plus、React、MySQL和JWT等关键技术进行了简要的介绍和说明。第三章是系统需求分析，从功能需求和非功能
+
+===== Heading 1 样式对比 =====
+[56] 2 相关技术介绍
+    text='2 相关技术介绍' bold=False size=203200 color_rgb=None color_theme=None
+[75] 3 系统需求分析
+    text='3 系统需求分析' bold=False size=203200 color_rgb=None color_theme=None
+[89] 4 系统设计
+    text='4 系统设计' bold=False size=203200 color_rgb=None color_theme=None
+[124] 5 系统实现
+    text='5 系统实现' bold=False size=203200 color_rgb=000000 color_theme=TEXT_1 (13)
+[264] 6 系统测试
+    text='6 系统测试' bold=None size=203200 color_rgb=None color_theme=None
+[281] 7 结论
+    text='7 结论' bold=None size=203200 color_rgb=None color_theme=None
+[289] 参考文献
+    text='参考文献' bold=False size=190500 color_rgb=None color_theme=None
+[309] 致  谢
+    text='致  谢' bold=False size=190500 color_rgb=None color_theme=None
+
+===== 段落72 runs详情 (JWT Token部分) =====
+run[0]: text='本系统的用户认证流程是：用户在登录的时候提交用户名和密码，后端验证通过后生成一个包含用户ID、用户名和角色信息的JWT ' size=152400 bold=None italic=None spacing_val=None
+run[1]: text='localStorage' size=152400 bold=None italic=None spacing_val=None
+run[2]: text='中，之后每次发送API请求时都在HTTP请求头的Authorization字段中携带该Token。后端通过' size=152400 bold=None italic=None spacing_val=None
+run[3]: text='JwtAuthenticationFilter' size=152400 bold=None italic=None spacing_val=None
+run[4]: text='过滤器来拦截请求，解析和验证Token的合法性，如果验证通过则允许访问对应的API接口，否则返回401未授权错误。Tok' size=152400 bold=None italic=None spacing_val=None
+
+===== 表格边框/样式检查 =====
+
+--- 表格[0] style=Normal Table alignment=CENTER (1) ---
+  header_cell[0] '字段名' alignment=CENTER (1)
+  header_cell[1] '数据类型' alignment=CENTER (1)
+  header_cell[2] '约束' alignment=CENTER (1)
+  header_cell[3] '说明' alignment=CENTER (1)
+
+--- 表格[1] style=Normal Table alignment=CENTER (1) ---
+  header_cell[0] '字段名' alignment=CENTER (1)
+  header_cell[1] '数据类型' alignment=CENTER (1)
+  header_cell[2] '约束' alignment=CENTER (1)
+  header_cell[3] '说明' alignment=CENTER (1)
+
+--- 表格[2] style=Normal Table alignment=CENTER (1) ---
+  header_cell[0] '字段名' alignment=CENTER (1)
+  header_cell[1] '数据类型' alignment=CENTER (1)
+  header_cell[2] '约束' alignment=CENTER (1)
+  header_cell[3] '说明' alignment=CENTER (1)
+
+--- 表格[3] style=Normal Table alignment=CENTER (1) ---
+  header_cell[0] '字段名' alignment=CENTER (1)
+  header_cell[1] '数据类型' alignment=CENTER (1)
+  header_cell[2] '约束' alignment=CENTER (1)
+  header_cell[3] '说明' alignment=CENTER (1)
+
+--- 表格[4] style=Normal Table alignment=CENTER (1) ---
+  header_cell[0] '字段名' alignment=CENTER (1)
+  header_cell[1] '数据类型' alignment=CENTER (1)
+  header_cell[2] '约束' alignment=CENTER (1)
+  header_cell[3] '说明' alignment=CENTER (1)
+
+--- 表格[5] style=Normal Table alignment=CENTER (1) ---
+  header_cell[0] '模块' alignment=CENTER (1)
+  header_cell[1] '请求方式' alignment=CENTER (1)
+  header_cell[2] '接口路径' alignment=CENTER (1)
+  header_cell[3] '功能描述' alignment=CENTER (1)

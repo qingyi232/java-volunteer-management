@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: volunteer-service
+  profiles:
+    active: dev
+  sql:
+    init:
+      mode: never
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+security:
+  jwt:
+    secret: volunteerconnect-secret-key-please-change
+    expire-hours: 168
+
+server:
+  port: 8080
+

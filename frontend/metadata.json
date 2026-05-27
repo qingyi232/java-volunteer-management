@@ -1,0 +1,7 @@
+{
+  "name": "VolunteerConnect",
+  "description": "A comprehensive Volunteer Service Management System featuring activity tracking, role-based management, data visualization, and certification.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}

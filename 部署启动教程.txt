@@ -1,0 +1,122 @@
+================================================================
+    志愿服务活动管理系统 - 启动教程
+================================================================
+
+【重要提醒】所有命令必须在「管理员身份的命令提示符」中执行！
+操作方法：在 Windows 开始菜单搜索「cmd」，右键选择「以管理员身份运行」
+
+
+一、前提条件（确认已安装）
+----------------------------------------------------------------
+1. JDK 17 或以上版本
+   验证：cmd 中输入 java -version，能看到版本号即可
+
+2. Node.js 18 或以上版本
+   验证：cmd 中输入 node -v，能看到版本号即可
+
+3. MySQL 8.0
+   验证：cmd 中输入 mysql --version，能看到版本号即可
+
+4. Maven
+   验证：cmd 中输入 mvn -v，能看到版本号即可
+
+
+二、首次启动（初始化数据库）
+----------------------------------------------------------------
+⚠️ 仅首次需要，之后启动跳过此步骤
+
+1. 以管理员身份打开 cmd
+2. 导入数据库（密码输入你的 MySQL root 密码）：
+
+   mysql -u root -p < D:\project\database\volunteer_connect.sql
+
+   如果报错 real_name 太长，先修改列长度：
+   mysql -u root -p volunteer_connect -e "ALTER TABLE sys_user MODIFY real_name VARCHAR(100);"
+   然后手动插入用户数据：
+   mysql -u root -p volunteer_connect
+   （进入 MySQL 后执行）
+   INSERT INTO sys_user (username, password, real_name, role, status, total_hours, created_at, updated_at) VALUES 
+   ('admin', '$2a$10$b6bz4VpsmG5o5BQT.ENUHuTG9/iw9q9PThNvA2PNiv1rgQb68Oqwm', 'admin', 'ADMIN', 1, 0, NOW(), NOW()),
+   ('volunteer', '$2a$10$b6bz4VpsmG5o5BQT.ENUHuTG9/iw9q9PThNvA2PNiv1rgQb68Oqwm', 'volunteer', 'VOLUNTEER', 1, 0, NOW(), NOW());
+
+
+三、每次启动步骤（共3步）
+================================================================
+
+【第1步】确认 MySQL 已启动
+----------------------------------------------------------------
+打开「服务」（Win+R 输入 services.msc），确认 MySQL 服务状态为「正在运行」。
+如果没有运行，右键 MySQL 服务 → 启动。
+
+
+【第2步】启动后端（Java 服务）
+----------------------------------------------------------------
+⚠️ 必须以管理员身份运行 cmd！
+
+cd /d D:\project\backend
+java -jar target\volunteer-service-1.0.0.jar --spring.datasource.password=123456
+
+（说明：--spring.datasource.password=123456 中的 123456 替换为你的 MySQL root 密码）
+
+看到类似以下信息说明启动成功：
+  Started VolunteerServiceApplication in X seconds
+  Tomcat started on port 8080
+
+⚠️ 此窗口不要关闭！关闭后后端就停了。
+
+
+【第3步】启动前端
+----------------------------------------------------------------
+⚠️ 另开一个管理员 cmd 窗口！
+
+cd /d D:\project\frontend
+npx serve dist -l 3000
+
+看到类似以下信息说明启动成功：
+  Serving!
+  - Local:    http://localhost:3000
+
+⚠️ 此窗口也不要关闭！
+
+
+四、访问系统
+================================================================
+打开浏览器，访问：http://localhost:3000
+
+测试账号：
+  管理员：admin / 123456
+  志愿者：volunteer / 123456
+
+管理员功能：发布活动、审核报名、签到管理、公告管理、用户管理
+志愿者功能：浏览活动、报名参加、查看个人成就
+
+
+五、关闭系统
+================================================================
+1. 在后端 cmd 窗口按 Ctrl+C 停止后端
+2. 在前端 cmd 窗口按 Ctrl+C 停止前端
+
+
+六、常见问题
+================================================================
+
+Q: 启动后端报「Access denied for user 'root'」
+A: MySQL 密码不对，修改启动命令中 --spring.datasource.password= 后面的密码
+
+Q: 启动后端报「端口 8080 被占用」
+A: 有其他程序占用了 8080 端口，执行：
+   netstat -ano | findstr :8080
+   找到占用的 PID，然后：taskkill /F /PID 对应的PID
+
+Q: 前端页面打不开
+A: 确认前端 cmd 窗口没关，确认访问的是 http://localhost:3000
+
+Q: D 盘操作提示「拒绝访问」
+A: cmd 没有以管理员身份运行，右键 cmd 选「以管理员身份运行」
+
+Q: 登录提示「服务器内部错误」
+A: 后端没启动或数据库没连上，检查后端 cmd 窗口有没有报错
+
+Q: 需要重新打包后端
+A: cd /d D:\project\backend
+   mvn package -DskipTests -Dmaven.clean.skip=true
